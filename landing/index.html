@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback Radar: o que melhorar primeiro, segundo os clientes</title>
+  <meta name="description" content="Projeto acadêmico em Python que classifica avaliações de clientes com IA generativa e calcula, por código, o que melhorar primeiro.">
+  <meta name="theme-color" content="#2f4858">
+  <meta property="og:title" content="Feedback Radar">
+  <meta property="og:description" content="Muitas opiniões soltas viram uma lista do que melhorar primeiro.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#ironia">Pular a animação</a>
+  <main>
+    <section class="palco" id="inicio">
+      <div class="cena">
+        <div class="claridade" aria-hidden="true"></div>
+
+        <header class="capa">
+          <h1 aria-label="Feedback Radar"><span class="l1" aria-hidden="true">Feedback</span><span class="l2" aria-hidden="true">Radar</span></h1>
+          <div class="chamada">
+            <p class="frase">Muitas opiniões soltas viram uma lista do que melhorar primeiro.</p>
+            <p class="apoio">Projeto acadêmico em Python. A IA lê as avaliações dos clientes; o código faz a conta.</p>
+            <p class="botoes"><a class="botao" href="https://github.com/joaopferreira7/feedback-radar">Ver o código no GitHub</a></p>
+          </div>
+          <figure class="painel" data-inteiro>
+            <img src="img/painel.webp" srcset="img/painel-900.webp 900w, img/painel.webp 1600w" sizes="((max-width: 760px) or (max-aspect-ratio: 1/1)) 88vw, 46vw" width="1600" height="1069" alt="Painel do Feedback Radar: 43 avaliações, gráfico com 15 positivas, 8 neutras e 20 negativas, e gráfico dos temas mais citados." fetchpriority="high">
+          </figure>
+          <p class="origem">Tela real do sistema. As 43 avaliações são fictícias, de uma lanchonete inventada, e foram classificadas pelo Gemini 3.8 Flash em 21/10/2026.</p>
+        </header>
+
+        <h2 class="so-leitor">Como as opiniões viram uma lista</h2>
+        <ol class="passos">
+          <li><strong>43 avaliações, nenhuma ordem.</strong><span>Elogio, bronca e pedido de parceria, tudo misturado.</span></li>
+          <li><strong>A IA lê uma por uma.</strong><span><b class="n positivo" data-conta="positivo">15</b> elogios, <b class="n neutro" data-conta="neutro">8</b> neutras e <b class="n negativo" data-conta="negativo">20</b> reclamações.</span></li>
+          <li><strong>Cada uma vai para o seu tema.</strong><span>Quem fala de dois assuntos conta nos dois: 43 avaliações, 68 citações.</span></li>
+          <li><strong>Só a reclamação pesa.</strong><span>E, quanto mais forte, mais ela ocupa. Aqui quem trabalha é o código, não a IA.</span></li>
+          <li><strong>A ordem muda.</strong><span>Pedido e entrega é o 6º tema mais citado, mas o 4º mais urgente.</span></li>
+          <li><strong>Pronto: o que melhorar primeiro.</strong><span>Esta é a tela Prioridades do sistema.<i class="so-anima"> As faixas vermelhas são desta página.</i></span></li>
+        </ol>
+
+        <ul class="papeis" aria-label="As 43 avaliações fictícias">
+          <li class="papel" data-s="positivo" data-i="4" data-t="qualidade_produto"><p>Hambúrguer muito saboroso e chegou quentinho, recomendo!</p><small><span class="fonte">iFood</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="demora qualidade_produto"><p>Demorou mais de uma hora pra chegar e a batata veio murcha.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="atendimento limpeza_ambiente"><p>O garçom [NOME] super atencioso, ambiente agradável.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="preco"><p>Preço muito alto pelo tamanho do lanche, não compensa.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="demora"><p>Parabéns, esperei só 50 minutos por um x-salada. Show de bola 👏</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="limpeza_ambiente qualidade_produto"><p>Banheiro sujo e sem papel. Comida ok.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="qualidade_produto preco"><p>mó brisa esse açaí, preço justo, recomendo dms</p><small><span class="fonte">Instagram</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="pedido_entrega"><p>Pedi sem cebola e veio com cebola. De novo.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="neutro" data-i="1" data-t="outros"><p>Fui no sábado à noite com minha família.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="neutro" data-i="3" data-t="atendimento demora qualidade_produto limpeza_ambiente"><p>Atendimento rápido, comida boa, mas o lugar é muito barulhento.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="pedido_entrega atendimento"><p>Veio faltando o refrigerante e ninguém respondeu no chat.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="5" data-t="qualidade_produto"><p>Melhor pizza da cidade, sem dúvidas!!!</p><small><span class="fonte">Instagram</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="atendimento"><p>A atendente foi grossa quando perguntei sobre o cardápio.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="neutro" data-i="2" data-t="qualidade_produto preco"><p>Lanche bom, preço razoável. Nada de especial.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="limpeza_ambiente"><p>Que maravilha, cheguei e a mesa estava grudenta e cheia de moscas.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="demora pedido_entrega"><p>Entrega super rápida e embalagem caprichada, parabéns à equipe!</p><small><span class="fonte">iFood</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="qualidade_produto"><p>O suco veio aguado e a coxinha fria.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="neutro" data-i="3" data-t="limpeza_ambiente demora"><p>Ambiente bonito, mas a fila no caixa é enorme nos fins de semana.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="neutro" data-i="1" data-t="outros"><p>Me ligue no [TELEFONE] para conversar sobre parceria.</p><small><span class="fonte">Instagram</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="positivo" data-i="5" data-t="limpeza_ambiente atendimento"><p>Lugar limpo e organizado, atendimento nota 10.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="preco"><p>Cobraram a taxa de serviço sem avisar, achei desonesto.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="neutro" data-i="3" data-t="qualidade_produto demora"><p>Comida maravilhosa mas demorou 40 min pra sair.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="pedido_entrega qualidade_produto"><p>zuado demais, pedido trocado e frio</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="5" data-t="atendimento qualidade_produto"><p>Os donos são muito simpáticos e o pão de queijo é o melhor!</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="positivo" data-i="3" data-t="preco qualidade_produto"><p>Achei caro, mas a qualidade compensa.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="limpeza_ambiente"><p>Estacionamento difícil e o ar-condicionado não funcionava.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="qualidade_produto"><p>Pastel crocante e recheado, voltarei com certeza.</p><small><span class="fonte">iFood</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="neutro" data-i="2" data-t="atendimento pedido_entrega"><p>O entregador foi educado, mas o lanche veio amassado.</p><small><span class="fonte">iFood</span><span class="selo">neutra</span></small></li>
+          <li class="papel" data-s="negativo" data-i="5" data-t="qualidade_produto"><p>Nunca mais peço aí. Carne crua no hambúrguer.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="2" data-t="outros"><p>Bom.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="preco"><p>Promoção de terça vale muito a pena, preço ótimo.</p><small><span class="fonte">Instagram</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="demora atendimento"><p>Esperei 30 minutos na mesa e ninguém veio atender.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="2" data-t="pedido_entrega demora"><p>Tudo certo com o pedido, chegou no horário.</p><small><span class="fonte">iFood</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="4" data-t="atendimento"><p>Ótimo atendimento, só que não. Fui ignorado no balcão.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="4" data-t="qualidade_produto preco"><p>Cardápio variado e porções bem servidas pelo preço.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="pedido_entrega"><p>Embalagem vazou e sujou toda a sacola.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="negativo" data-i="2" data-t="qualidade_produto atendimento"><p>A comida estava ok, o atendimento que deixou a desejar.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="3" data-t="limpeza_ambiente"><p>Salão limpinho e música ambiente agradável.</p><small><span class="fonte">Google</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="5" data-t="demora atendimento"><p>Demora absurda no delivery, 1h20 de espera, e o motoboy ainda reclamou da gorjeta.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="preco qualidade_produto"><p>Preço subiu muito de um mês pro outro, o lanche continua o mesmo.</p><small><span class="fonte">Google</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="positivo" data-i="5" data-t="atendimento qualidade_produto"><p>top demais, atendimento brabo e lanche monstro</p><small><span class="fonte">Instagram</span><span class="selo">elogio</span></small></li>
+          <li class="papel" data-s="negativo" data-i="3" data-t="qualidade_produto"><p>Batata frita sem sal e o molho acabou.</p><small><span class="fonte">iFood</span><span class="selo">reclamação</span></small></li>
+          <li class="papel" data-s="neutro" data-i="2" data-t="qualidade_produto preco"><p>Gostei, mas achei a porção pequena.</p><small><span class="fonte">Google</span><span class="selo">neutra</span></small></li>
+        </ul>
+
+        <figure class="tela">
+          <picture>
+            <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="img/prioridades-celular.webp" width="1170" height="1475">
+            <img src="img/prioridades.webp" width="2200" height="915" alt="Tela Prioridades do sistema, com os temas em ordem de impacto: Qualidade do produto 0,126; Atendimento 0,107; Demora 0,079; Pedido e entrega 0,070; Preço 0,051; Limpeza e ambiente 0,047; Outros 0.">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ironia" id="ironia">
+      <div class="texto">
+        <h2>“Ótimo atendimento, só que não.”</h2>
+        <p>Uma regra que procura palavras vê “ótimo” e marca elogio. O Gemini leu a frase inteira.<span class="so-js" hidden> Troque quem está lendo e veja os papéis mudarem de cor.</span></p>
+        <div class="troca" hidden role="group" aria-label="Quem está lendo">
+          <button type="button" data-quem="regras" aria-pressed="false">Regras por palavra</button>
+          <button type="button" data-quem="gemini" aria-pressed="true">Gemini</button>
+        </div>
+        <p class="nota">Quatro casos escolhidos entre os 43 para mostrar a diferença. A IA também erra, por isso o relatório pede revisão antes de decidir.</p>
+      </div>
+      <ul class="mesa">
+          <li class="papel leitura negativo" data-regras="positivo" data-gemini="negativo"><p>Ótimo atendimento, só que não. Fui ignorado no balcão.</p><small><span class="v-regras">Regras: elogio</span><span class="v-gemini">Gemini: reclamação</span></small></li>
+          <li class="papel leitura negativo" data-regras="positivo" data-gemini="negativo"><p>Que maravilha, cheguei e a mesa estava grudenta e cheia de moscas.</p><small><span class="v-regras">Regras: elogio</span><span class="v-gemini">Gemini: reclamação</span></small></li>
+          <li class="papel leitura positivo" data-regras="negativo" data-gemini="positivo"><p>Achei caro, mas a qualidade compensa.</p><small><span class="v-regras">Regras: reclamação</span><span class="v-gemini">Gemini: elogio</span></small></li>
+          <li class="papel leitura negativo" data-regras="neutro" data-gemini="negativo"><p>Pedi sem cebola e veio com cebola. De novo.</p><small><span class="v-regras">Regras: neutra</span><span class="v-gemini">Gemini: reclamação</span></small></li>
+      </ul>
+    </section>
+
+    <section class="porque" id="porque">
+      <div class="porque-topo">
+        <h2>Toda posição tem uma conta e uma prova.</h2>
+        <p>O código multiplica três números e confere se as avaliações citadas existem. A IA só escreve a sugestão.</p>
+      </div>
+      <div class="explorar">
+        <div class="abas" hidden></div>
+        <div class="fichas">
+        <article class="ficha" id="ficha-1" data-nome="Qualidade do produto" data-impacto="0,126">
+          <h3>1. Qualidade do produto</h3>
+          <dl class="conta">
+            <div><dt>falam disso<br>20 de 43</dt><dd>47%</dd></div>
+            <div><dt>são reclamação<br>8 de 20</dt><dd>40%</dd></div>
+            <div><dt>força média<br>da reclamação</dt><dd>3,4 ÷ 5</dd></div>
+            <div class="total"><dt>impacto</dt><dd>0,126</dd></div>
+          </dl>
+          <p class="acao"><strong>Uma das ações sugeridas</strong>Padronizar o tempo de chapa e ponto das carnes com um guia visual afixado na cozinha.</p>
+          <ul class="provas" aria-label="Avaliações que sustentam a sugestão"><li class="papel negativo"><p>Nunca mais peço aí. Carne crua no hambúrguer.</p></li><li class="papel negativo"><p>Demorou mais de uma hora pra chegar e a batata veio murcha.</p></li><li class="papel negativo"><p>zuado demais, pedido trocado e frio</p></li></ul>
+        </article>
+        <article class="ficha" id="ficha-2" data-nome="Atendimento" data-impacto="0,107">
+          <h3>2. Atendimento</h3>
+          <dl class="conta">
+            <div><dt>falam disso<br>12 de 43</dt><dd>28%</dd></div>
+            <div><dt>são reclamação<br>6 de 12</dt><dd>50%</dd></div>
+            <div><dt>força média<br>da reclamação</dt><dd>3,8 ÷ 5</dd></div>
+            <div class="total"><dt>impacto</dt><dd>0,107</dd></div>
+          </dl>
+          <p class="acao"><strong>Uma das ações sugeridas</strong>Criar respostas rápidas e cordiais no WhatsApp para dar suporte imediato a itens faltantes ou dúvidas.</p>
+          <ul class="provas" aria-label="Avaliações que sustentam a sugestão"><li class="papel negativo"><p>Veio faltando o refrigerante e ninguém respondeu no chat.</p></li><li class="papel negativo"><p>A atendente foi grossa quando perguntei sobre o cardápio.</p></li><li class="papel negativo"><p>Demora absurda no delivery, 1h20 de espera, e o motoboy ainda reclamou da gorjeta.</p></li></ul>
+        </article>
+        <article class="ficha" id="ficha-3" data-nome="Demora" data-impacto="0,079">
+          <h3>3. Demora</h3>
+          <dl class="conta">
+            <div><dt>falam disso<br>9 de 43</dt><dd>21%</dd></div>
+            <div><dt>são reclamação<br>4 de 9</dt><dd>44%</dd></div>
+            <div><dt>força média<br>da reclamação</dt><dd>4,2 ÷ 5</dd></div>
+            <div class="total"><dt>impacto</dt><dd>0,079</dd></div>
+          </dl>
+          <p class="acao"><strong>Uma das ações sugeridas</strong>Revisar o tempo estimado de entrega nos aplicativos para refletir a capacidade real da cozinha em dias movimentados.</p>
+          <ul class="provas" aria-label="Avaliações que sustentam a sugestão"><li class="papel negativo"><p>Demora absurda no delivery, 1h20 de espera, e o motoboy ainda reclamou da gorjeta.</p></li><li class="papel negativo"><p>Demorou mais de uma hora pra chegar e a batata veio murcha.</p></li><li class="papel negativo"><p>Parabéns, esperei só 50 minutos por um x-salada. Show de bola 👏</p></li></ul>
+        </article>
+        <article class="ficha" id="ficha-4" data-nome="Pedido e entrega" data-impacto="0,070">
+          <h3>4. Pedido e entrega</h3>
+          <dl class="conta">
+            <div><dt>falam disso<br>7 de 43</dt><dd>16%</dd></div>
+            <div><dt>são reclamação<br>4 de 7</dt><dd>57%</dd></div>
+            <div><dt>força média<br>da reclamação</dt><dd>3,8 ÷ 5</dd></div>
+            <div class="total"><dt>impacto</dt><dd>0,070</dd></div>
+          </dl>
+          <p class="acao"><strong>Uma das ações sugeridas</strong>Implementar um checklist físico fixado na embalagem para conferir os itens antes de fechar a sacola.</p>
+          <ul class="provas" aria-label="Avaliações que sustentam a sugestão"><li class="papel negativo"><p>Pedi sem cebola e veio com cebola. De novo.</p></li><li class="papel negativo"><p>Veio faltando o refrigerante e ninguém respondeu no chat.</p></li><li class="papel negativo"><p>zuado demais, pedido trocado e frio</p></li></ul>
+        </article>
+        <article class="ficha" id="ficha-5" data-nome="Preço" data-impacto="0,051">
+          <h3>5. Preço</h3>
+          <dl class="conta">
+            <div><dt>falam disso<br>9 de 43</dt><dd>21%</dd></div>
+            <div><dt>são reclamação<br>3 de 9</dt><dd>33%</dd></div>
+            <div><dt>força média<br>da reclamação</dt><dd>3,7 ÷ 5</dd></div>
+            <div class="total"><dt>impacto</dt><dd>0,051</dd></div>
+          </dl>
+          <p class="acao"><strong>Uma das ações sugeridas</strong>Informar claramente aos clientes no cardápio e na conta a cobrança opcional da taxa de serviço.</p>
+          <ul class="provas" aria-label="Avaliações que sustentam a sugestão"><li class="papel negativo"><p>Preço muito alto pelo tamanho do lanche, não compensa.</p></li><li class="papel negativo"><p>Cobraram a taxa de serviço sem avisar, achei desonesto.</p></li><li class="papel negativo"><p>Preço subiu muito de um mês pro outro, o lanche continua o mesmo.</p></li></ul>
+        </article>
+        </div>
+      </div>
+      <p class="nota">Números do mesmo arquivo de 43 avaliações fictícias; os fatores aparecem arredondados. Sugestões escritas pelo Gemini 3.8 Flash em 21/10/2026.</p>
+    </section>
+
+    <section class="mais">
+      <h2>O resto do sistema</h2>
+      <div class="linha privacidade">
+        <h3>O telefone sai antes da IA ler</h3>
+        <p>E-mails, telefones, documentos, links e nomes são trocados por marcas antes do envio. A detecção é automática e pode falhar.</p>
+        <p class="papel grande"><span>Me ligue no <span class="tarja"><s>(11) 98765-4321</s><b>[TELEFONE]</b></span> para conversar sobre parceria.</span></p>
+      </div>
+      <div class="linha">
+        <h3>Um analista para perguntar</h3>
+        <p>“Os problemas de entrega pioraram?” O agente consulta os dados em vários passos, mostra as avaliações que usou e recusa pergunta que não é sobre elas.</p>
+      </div>
+      <div class="linha">
+        <h3>Três IAs, lado a lado</h3>
+        <p>Gemini, GPT-OSS (via Groq) e Nemotron (via NVIDIA) leem as mesmas avaliações, e a tela mostra onde concordam e onde divergem. Concordar não é acertar: para medir acerto, é preciso comparar com pessoas.</p>
+      </div>
+    </section>
+
+    <section class="fecho">
+      <h2>Agora, com as suas avaliações.</h2>
+      <div class="fecho-texto">
+        <p>O sistema roda no seu computador com Python 3.11 ou mais novo. Sem chave de API, dá para testar no modo simulado: regras por palavra, sem IA e sem custo.</p>
+        <p class="botoes"><a class="botao" href="https://github.com/joaopferreira7/feedback-radar">Ver o código no GitHub</a>
+        <a class="elo" href="https://github.com/joaopferreira7/feedback-radar/blob/main/docs/Feedback-Radar-Relatorio.pdf">Ler o relatório (PDF)</a></p>
+      </div>
+      <ol class="lista-final">
+        <li style="--v:1">Qualidade do produto</li>
+        <li style="--v:.852">Atendimento</li>
+        <li style="--v:.63">Demora</li>
+        <li style="--v:.556">Pedido e entrega</li>
+        <li style="--v:.407">Preço</li>
+        <li style="--v:.37">Limpeza e ambiente</li>
+      </ol>
+      <footer>
+        <p><strong>Feito em equipe</strong> por Gabriel Quirino Bressanin, Guilherme Barros Oliveira, Heitor Lupino, João Pedro Ferreira e Matheus Risso.</p>
+        <p>Trabalho da disciplina Inteligência Artificial, professor Patrick Pedreira, novembro de 2026.</p>
+      </footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
